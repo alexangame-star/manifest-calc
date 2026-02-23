@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бьюті Маніфест — Декомпозиція</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09080F;--bg2:#111020;--bg3:#181630;--bg4:#201E3A;--bg5:#282548;
+  --gold:#C8A040;--gold2:#E8C870;--gold3:#F5DC98;--gold4:#6A4E18;
+  --white:#F0EAD8;--text:#B8B0C8;--muted:#706890;
+  --green:#3DB878;--red:#D84848;--blue:#4878D8;--purple:#8848D8;
+  --border:rgba(200,160,64,.15);--border2:rgba(200,160,64,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--white);min-height:100vh;overflow-x:hidden;}
+
+/* HEADER */
+.hdr{
+  background:linear-gradient(90deg,#09080F,#14122A,#09080F);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;display:flex;align-items:stretch;gap:0;
+  position:sticky;top:0;z-index:200;
+}
+.hdr-brand{padding:16px 24px 16px 0;border-right:1px solid var(--border);margin-right:0;}
+.hdr-logo{font-family:'Bebas Neue';font-size:26px;letter-spacing:5px;color:var(--gold2);line-height:1;}
+.hdr-sub{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+
+/* CURRENCY BAR */
+.currency-bar{
+  display:flex;align-items:center;gap:0;
+  padding:0 0 0 24px;flex:1;
+}
+.cur-field{display:flex;align-items:center;gap:8px;padding:0 20px;border-right:1px solid var(--border);}
+.cur-label{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.cur-inp{
+  background:transparent;border:none;outline:none;
+  font-family:'IBM Plex Mono';font-size:14px;font-weight:600;
+  color:var(--gold2);width:72px;text-align:right;
+}
+.cur-inp:focus{color:var(--gold3);}
+.cur-unit{font-size:10px;color:var(--gold4);font-weight:700;}
+.cur-derived{padding:0 20px;font-size:11px;color:var(--muted);}
+.cur-derived span{color:var(--gold);font-weight:600;font-family:'IBM Plex Mono';}
+
+/* TABS */
+.tabs-wrap{background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;}
+.tabs{display:flex;padding:0 28px;min-width:max-content;}
+.tab{
+  padding:14px 22px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  font-weight:700;color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .25s;white-space:nowrap;
+  display:flex;align-items:center;gap:7px;
+}
+.tab:hover{color:var(--gold2);}
+.tab.active{color:var(--gold2);border-bottom-color:var(--gold);}
+.tab .tnum{
+  font-family:'IBM Plex Mono';font-size:9px;
+  background:rgba(200,160,64,.15);color:var(--gold);
+  padding:2px 5px;border-radius:2px;
+}
+
+/* PAGES */
+.page{display:none;padding:28px;max-width:1500px;margin:0 auto;}
+.page.active{display:block;}
+
+/* SECTION */
+.sec-hd{margin-bottom:24px;}
+.sec-title{font-family:'Bebas Neue';font-size:24px;letter-spacing:4px;color:var(--white);}
+.sec-sub{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:4px;}
+
+/* CARD */
+.card{
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border:1px solid var(--border);
+  padding:24px;position:relative;overflow:hidden;
+}
+.card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,var(--gold),transparent);}
+.card-title{font-family:'Bebas Neue';font-size:16px;letter-spacing:3px;color:var(--gold2);margin-bottom:18px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.mb16{margin-bottom:16px;}
+.mb24{margin-bottom:24px;}
+.mb32{margin-bottom:32px;}
+
+/* INPUTS */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700;}
+.field .bench{font-size:9px;color:var(--gold4);margin-top:3px;font-style:italic;}
+.inp{
+  width:100%;background:rgba(8,6,20,.9);
+  border:1px solid var(--border);color:var(--white);
+  font-family:'IBM Plex Mono';font-size:13px;
+  padding:10px 12px;outline:none;transition:border-color .2s;
+}
+.inp:focus{border-color:var(--gold);}
+.inp[readonly]{opacity:.6;cursor:default;}
+.inp.calc{background:rgba(200,160,64,.06);color:var(--gold2);border-color:rgba(200,160,64,.25);}
+.inp.good{background:rgba(61,184,120,.06);color:var(--green);border-color:rgba(61,184,120,.25);}
+.inp.warn{background:rgba(216,72,72,.06);color:var(--red);border-color:rgba(216,72,72,.25);}
+
+/* RESULT BOXES */
+.rbox{
+  background:rgba(200,160,64,.07);border:1px solid var(--border2);
+  padding:18px;text-align:center;
+}
+.rbox .rl{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.rbox .rv{font-family:'Bebas Neue';font-size:36px;color:var(--gold2);line-height:1;}
+.rbox .rs{font-size:10px;color:var(--muted);margin-top:3px;}
+.rbox.green .rv{color:var(--green);}
+.rbox.red .rv{color:var(--red);}
+.rbox.blue .rv{color:var(--blue);}
+.rbox.purple .rv{color:var(--purple);}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{
+  background:rgba(200,160,64,.1);padding:9px 12px;text-align:left;
+  font-size:8px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+.tbl td{padding:9px 12px;border-bottom:1px solid rgba(200,160,64,.06);color:var(--text);vertical-align:middle;}
+.tbl tr:hover td{background:rgba(200,160,64,.03);}
+.tbl td.num{font-family:'IBM Plex Mono';font-size:13px;font-weight:600;color:var(--white);}
+.tbl td.gold{color:var(--gold2);font-weight:600;}
+.tbl td.green{color:var(--green);}
+.tbl td.red{color:var(--red);}
+.tbl td.muted{color:var(--muted);font-size:10px;}
+.tbl .sum td{background:rgba(200,160,64,.08);color:var(--gold2)!important;font-weight:700;border-top:1px solid var(--border2);}
+.tinp{
+  background:rgba(8,6,20,.9);border:1px solid var(--border);
+  color:var(--white);font-family:'IBM Plex Mono';font-size:12px;
+  padding:5px 8px;width:100px;outline:none;
+}
+.tinp:focus{border-color:var(--gold);}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 8px;font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;}
+.bg{background:rgba(61,184,120,.15);color:var(--green);border:1px solid rgba(61,184,120,.3);}
+.br{background:rgba(216,72,72,.15);color:var(--red);border:1px solid rgba(216,72,72,.3);}
+.bo{background:rgba(200,160,64,.15);color:var(--gold);border:1px solid rgba(200,160,64,.3);}
+.bb{background:rgba(72,120,216,.15);color:var(--blue);border:1px solid rgba(72,120,216,.3);}
+
+/* PROGRESS */
+.pb-wrap{background:rgba(255,255,255,.06);height:5px;overflow:hidden;}
+.pb{height:100%;background:linear-gradient(to right,var(--gold4),var(--gold));transition:width .4s;}
+.pb.green{background:linear-gradient(to right,#1a6040,var(--green));}
+.pb.red{background:linear-gradient(to right,#6a1818,var(--red));}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(to right,transparent,var(--border),transparent);margin:20px 0;}
+
+/* FUNNEL */
+.funnel-step{
+  display:flex;align-items:center;gap:12px;margin-bottom:10px;
+  padding:10px 14px;background:rgba(200,160,64,.04);border-left:2px solid var(--border2);
+}
+.funnel-step .fs-name{font-size:11px;color:var(--text);width:180px;flex-shrink:0;}
+.funnel-step .fs-num{font-family:'Bebas Neue';font-size:22px;color:var(--white);width:90px;flex-shrink:0;}
+.funnel-step .fs-bar{flex:1;}
+.funnel-step .fs-conv{font-size:10px;color:var(--gold);width:60px;text-align:right;flex-shrink:0;}
+.funnel-arrow{text-align:center;color:var(--border2);margin:-4px 0;font-size:18px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold4);}
+
+@media(max-width:900px){
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr;}
+  .page{padding:14px;}
+  .tabs{padding:0 14px;}
+  .hdr{padding:0 14px;}
+  .currency-bar{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-logo">Beauty Manifest</div>
+    <div class="hdr-sub">Декомпозиція запуску</div>
+  </div>
+  <div class="currency-bar">
+    <div class="cur-field">
+      <div class="cur-label">USD/UAH</div>
+      <input class="cur-inp" id="usd_uah" type="number" value="41" step="0.1" oninput="updateCurrency()">
+      <div class="cur-unit">₴</div>
+    </div>
+    <div class="cur-field">
+      <div class="cur-label">EUR/UAH</div>
+      <input class="cur-inp" id="eur_uah" type="number" value="45" step="0.1" oninput="updateCurrency()">
+      <div class="cur-unit">₴</div>
+    </div>
+    <div class="cur-field">
+      <div class="cur-label">EUR/USD</div>
+      <input class="cur-inp" id="eur_usd" type="number" value="1.09" step="0.01" oninput="updateCurrency()">
+      <div class="cur-unit">$</div>
+    </div>
+    <div class="cur-derived">
+      $1 = <span id="c-usd-uah">41</span>₴ &nbsp;|&nbsp;
+      €1 = <span id="c-eur-usd">1.09</span>$ &nbsp;|&nbsp;
+      €1 = <span id="c-eur-uah">45</span>₴
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('summary',this)">📊 <span>Загальна</span></div>
+    <div class="tab" onclick="showTab('settings',this)">⚙️ <span>Параметри</span></div>
+    <div class="tab" onclick="showTab('insta',this)">📱 <span>Instagram</span> <span class="tnum" id="tn-insta">$0</span></div>
+    <div class="tab" onclick="showTab('minicourse',this)">🎓 <span>Міні-курс</span> <span class="tnum" id="tn-mini">$0</span></div>
+    <div class="tab" onclick="showTab('telegram',this)">💬 <span>Telegram</span> <span class="tnum" id="tn-tg">$0</span></div>
+    <div class="tab" onclick="showTab('live',this)">📺 <span>Прямі ефіри</span> <span class="tnum" id="tn-live">$0</span></div>
+    <div class="tab" onclick="showTab('webinar',this)">🤖 <span>Вебінар</span> <span class="tnum" id="tn-web">$0</span></div>
+    <div class="tab" onclick="showTab('base',this)">📬 <span>База</span> <span class="tnum" id="tn-base">$0</span></div>
+    <div class="tab" onclick="showTab('partners',this)">🤝 <span>Партнери</span> <span class="tnum" id="tn-part">$0</span></div>
+    <div class="tab" onclick="showTab('ltv',this)">🔄 <span>LTV</span> <span class="tnum" id="tn-ltv">$0</span></div>
+  </div>
+</div>
+
+<!-- ═══ ЗАГАЛЬНА ═══ -->
+<div id="tab-summary" class="page active">
+  <div class="sec-hd">
+    <div class="sec-title">Загальна декомпозиція запуску</div>
+    <div class="sec-sub">Всі канали · план та факт · розподіл прибутку</div>
+  </div>
+
+  <div class="g5 mb24" id="sum-kpi"></div>
+
+  <!-- ЗВЕДЕННЯ + ФІНАНСИ ВІД КАНАЛІВ -->
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Зведення по каналах</div>
+      <table class="tbl" id="sum-channels-table"></table>
+    </div>
+    <div class="card">
+      <div class="card-title">💰 Фінансова модель (від реального обороту каналів)</div>
+      <div id="sum-finance-real"></div>
+    </div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Воронка запуску</div>
+      <div id="sum-funnel"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Розподіл продажів по тарифах</div>
+      <div id="sum-tiers"></div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">План / Факт по каналах</div>
+    <table class="tbl" id="sum-planfact"></table>
+  </div>
+</div>
+
+<!-- ═══ ПАРАМЕТРИ ═══ -->
+<div id="tab-settings" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Параметри запуску</div>
+    <div class="sec-sub">Тарифи · учасники · команда · витрати · розподіл</div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Тарифна сітка та учасники</div>
+      <div class="g3">
+        <div class="field"><label>Глядач — ціна $</label><input class="inp" id="p1" type="number" value="199" oninput="recalcAll()"><div class="bench">Бенчмарк: $150–250</div></div>
+        <div class="field"><label>Пасажир — ціна $</label><input class="inp" id="p2" type="number" value="350" oninput="recalcAll()"><div class="bench">Бенчмарк: $280–450</div></div>
+        <div class="field"><label>Вцілілий — ціна $</label><input class="inp" id="p3" type="number" value="1000" oninput="recalcAll()"><div class="bench">Бенчмарк: $800–1500</div></div>
+        <div class="field"><label>Глядач — кількість учасників</label><input class="inp" id="n1" type="number" value="10" oninput="recalcAll()"></div>
+        <div class="field"><label>Пасажир — кількість учасників</label><input class="inp" id="n2" type="number" value="32" oninput="recalcAll()"></div>
+        <div class="field"><label>Вцілілий — кількість учасників</label><input class="inp" id="n3" type="number" value="5" oninput="recalcAll()"></div>
+      </div>
+      <div class="div"></div>
+      <div class="g3">
+        <div class="field"><label>Всього учасників</label><input class="inp calc" id="total_parts" readonly></div>
+        <div class="field"><label>Оборот від тарифів $</label><input class="inp calc" id="tiers_rev" readonly></div>
+        <div class="field"><label>Середній чек $</label><input class="inp calc" id="avg_check_show" readonly></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Команда та витрати</div>
+      <div class="g2">
+        <div class="field"><label>Проджект $ (ставка)</label><input class="inp" id="c_pm" type="number" value="400" oninput="recalcAll()"></div>
+        <div class="field"><label>Проджект % бонус від обороту</label><input class="inp" id="c_pm_pct" type="number" value="4" oninput="recalcAll()"></div>
+        <div class="field"><label>Таргетолог $</label><input class="inp" id="c_targ" type="number" value="650" oninput="recalcAll()"></div>
+        <div class="field"><label>Кваліфікатор $</label><input class="inp" id="c_qual" type="number" value="390" oninput="recalcAll()"></div>
+        <div class="field"><label>Наставник $ (фіксована)</label><input class="inp" id="c_mentor" type="number" value="0" oninput="recalcAll()"><div class="bench">Фіксована оплата за запуск</div></div>
+        <div class="field"><label>Продажі % від обороту</label><input class="inp" id="c_sales" type="number" value="10" oninput="recalcAll()"></div>
+        <div class="field"><label>Інші витрати $</label><input class="inp" id="c_other" type="number" value="150" oninput="recalcAll()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Рекламний бюджет</div>
+      <div class="bench" style="margin-bottom:14px;font-size:11px;color:var(--text);">Вносиш основний бюджет вручну. Бюджет міні-курсу підтягується автоматично з вкладки «Міні-курс» і додається зверху.</div>
+      <div class="g2">
+        <div class="field"><label>Основний бюджет реклами $</label><input class="inp" id="c_ads" type="number" value="2500" oninput="recalcAll()"><div class="bench">Ефіри, таргет, Telegram тощо</div></div>
+        <div class="field"><label>Бюджет міні-курсу $ (авто)</label><input class="inp calc" id="c_mini_auto" readonly><div class="bench">Підтягується з вкладки Міні-курс</div></div>
+        <div class="field"><label>Загальний бюджет реклами $</label><input class="inp calc" id="c_ads_total" readonly></div>
+        <div class="field"><label>Прибуток міні-курсу $ (авто)</label><input class="inp calc" id="c_mini_profit_show" readonly><div class="bench">Компенсує рекламний бюджет МК</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Розподіл прибутку</div>
+      <div class="g2">
+        <div class="field"><label>Частка експерта %</label><input class="inp" id="exp_pct" type="number" value="65" oninput="recalcAll()"></div>
+        <div class="field"><label>Частка продюсера %</label><input class="inp" id="prod_pct" type="number" value="35" oninput="recalcAll()"></div>
+        <div class="field"><label>Номер запуску</label><input class="inp" id="launch_num" type="number" value="1" min="1" max="20" oninput="recalcAll()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">Результат одного запуску (від учасників вручну)</div>
+    <div class="g4" id="settings-quick"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Фінансова модель запуску (від учасників вручну)</div>
+    <div class="bench" style="margin-bottom:16px;font-size:11px;color:var(--text);">Оборот рахується від n1×P1 + n2×P2 + n3×P3. Витрати — команда + реклама. Це планова модель. Реальна фінансова модель від каналів — у вкладці «Загальна».</div>
+    <div id="settings-finance"></div>
+  </div>
+</div>
+
+<!-- ═══ INSTAGRAM ═══ -->
+<div id="tab-insta" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Instagram / Reels</div>
+    <div class="sec-sub">Гілка A — через лід-магніт · Гілка B — прямий заклик</div>
+  </div>
+
+  <div class="g2 mb24">
+    <!-- ГІЛКА A -->
+    <div class="card">
+      <div class="card-title">📌 Гілка A — Через лід-магніт (ЛМ)</div>
+      <div class="g2">
+        <div class="field"><label>К-сть Reels/постів із закликом на ЛМ</label><input class="inp" id="ig_a_posts" type="number" value="6" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 4–8/запуск</div></div>
+        <div class="field"><label>Середнє охоплення 1 Reels</label><input class="inp" id="ig_a_reach1" type="number" value="5000" oninput="calcInsta();updateSummary()"></div>
+        <div class="field"><label>Загальне охоплення</label><input class="inp calc" id="ig_a_reach_total" readonly></div>
+        <div class="field"><label>Конверсія охоплення → ЛМ %</label><input class="inp" id="ig_a_cvr1" type="number" value="5" step="0.1" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 3–8%</div></div>
+        <div class="field"><label>Переходів на ЛМ</label><input class="inp calc" id="ig_a_lm_clicks" readonly></div>
+        <div class="field"><label>Конверсія перехід → отримав ЛМ %</label><input class="inp" id="ig_a_cvr2" type="number" value="55" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 40–65%</div></div>
+        <div class="field"><label>Отримали ЛМ</label><input class="inp calc" id="ig_a_lm_got" readonly></div>
+        <div class="field"><label>Конверсія ЛМ → анкета %</label><input class="inp" id="ig_a_cvr3" type="number" value="20" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 15–25%</div></div>
+        <div class="field"><label>Анкет з ЛМ</label><input class="inp calc" id="ig_a_forms" readonly></div>
+        <div class="field"><label>Конверсія анкета → продаж %</label><input class="inp" id="ig_a_cvr4" type="number" value="25" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 20–35%</div></div>
+        <div class="field"><label>Продажів (Гілка A)</label><input class="inp calc" id="ig_a_sales" readonly></div>
+      </div>
+    </div>
+
+    <!-- ГІЛКА B -->
+    <div class="card">
+      <div class="card-title">🎯 Гілка B — Прямий заклик на анкету</div>
+      <div class="g2">
+        <div class="field"><label>К-сть Stories/Reels з прямим CTA</label><input class="inp" id="ig_b_posts" type="number" value="3" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 2–4/запуск</div></div>
+        <div class="field"><label>Середнє охоплення 1 Stories</label><input class="inp" id="ig_b_reach1" type="number" value="3000" oninput="calcInsta();updateSummary()"></div>
+        <div class="field"><label>Загальне охоплення Stories</label><input class="inp calc" id="ig_b_reach_total" readonly></div>
+        <div class="field"><label>Конверсія охоплення → анкета %</label><input class="inp" id="ig_b_cvr1" type="number" value="3" step="0.1" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 2–5%</div></div>
+        <div class="field"><label>Анкет з прямого заклику</label><input class="inp calc" id="ig_b_forms" readonly></div>
+        <div class="field"><label>Конверсія анкета → продаж %</label><input class="inp" id="ig_b_cvr2" type="number" value="25" oninput="calcInsta();updateSummary()"><div class="bench">Норма: 20–35%</div></div>
+        <div class="field"><label>Продажів (Гілка B)</label><input class="inp calc" id="ig_b_sales" readonly></div>
+      </div>
+      <div class="div"></div>
+      <div class="card-title">📊 Підсумок Instagram</div>
+      <div class="g2">
+        <div class="field"><label>Всього анкет (A+B)</label><input class="inp calc" id="ig_total_forms" readonly></div>
+        <div class="field"><label>Всього продажів</label><input class="inp calc" id="ig_total_sales" readonly></div>
+        <div class="field"><label>Середній чек $</label><input class="inp" id="ig_avg_check" type="number" value="350" oninput="calcInsta();updateSummary()"></div>
+        <div class="field"><label>Оборот з каналу $</label><input class="inp calc" id="ig_revenue" readonly></div>
+        <div class="field"><label>Факт продажів (вносиш)</label><input class="inp" id="ig_fact_sales" type="number" value="0" oninput="calcInsta();updateSummary()"></div>
+        <div class="field"><label>Факт оборот $</label><input class="inp calc" id="ig_fact_rev" readonly></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g4" id="insta-kpi"></div>
+</div>
+
+<!-- ═══ МІНІ-КУРС ═══ -->
+<div id="tab-minicourse" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Міні-курси</div>
+    <div class="sec-sub">Реклама → кліки → бот → покупка МК → анкета → продаж основного курсу</div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Реклама та трафік</div>
+      <div class="g2">
+        <div class="field"><label>Бюджет реклами $</label><input class="inp" id="mk_budget" type="number" value="2500" oninput="calcMini();updateSummary()"></div>
+        <div class="field"><label>CPM $</label><input class="inp" id="mk_cpm" type="number" value="8" step="0.1" oninput="calcMini();updateSummary()"><div class="bench">$5–12</div></div>
+        <div class="field"><label>Охоплення (покази)</label><input class="inp calc" id="mk_reach" readonly></div>
+        <div class="field"><label>CTR %</label><input class="inp" id="mk_ctr" type="number" value="1.5" step="0.1" oninput="calcMini();updateSummary()"><div class="bench">1–3%</div></div>
+        <div class="field"><label>Кліки на сайт</label><input class="inp calc" id="mk_clicks" readonly></div>
+        <div class="field"><label>Ціна за клік (CPC) $</label><input class="inp calc" id="mk_cpc" readonly></div>
+        <div class="field"><label>Конверт лендінгу % (вхід в бот / кліки)</label><input class="inp" id="mk_bot_cvr" type="number" value="65" oninput="calcMini();updateSummary()"><div class="bench">60–75%</div></div>
+        <div class="field"><label>Входів в бот</label><input class="inp calc" id="mk_bot_in" readonly></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Покупка міні-курсу</div>
+      <div class="g2">
+        <div class="field"><label>% в покупку (від входів в бот)</label><input class="inp" id="mk_buy_cvr" type="number" value="12" oninput="calcMini();updateSummary()"><div class="bench">8–18%</div></div>
+        <div class="field"><label>Кількість покупок МК</label><input class="inp calc" id="mk_buyers" readonly></div>
+        <div class="field"><label>Ціна МК $</label><input class="inp" id="mk_price" type="number" value="37" oninput="calcMini();updateSummary()"></div>
+        <div class="field"><label>Ціна за покупку (CPP) $</label><input class="inp calc" id="mk_cpp" readonly></div>
+        <div class="field"><label>Сума продажів МК $</label><input class="inp calc" id="mk_mk_revenue" readonly></div>
+        <div class="field"><label>Окупність МК %</label><input class="inp calc" id="mk_roas" readonly></div>
+        <div class="field"><label>Прибуток з МК $</label><input class="inp calc" id="mk_profit" readonly></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">Воронка в основний курс</div>
+    <div class="g3">
+      <div class="field"><label>% анкет (від покупців МК)</label><input class="inp" id="mk_forms_pct_inp" type="number" value="40" oninput="calcMini();updateSummary()"><div class="bench">30–55%</div></div>
+      <div class="field"><label>Кількість анкет</label><input class="inp calc" id="mk_forms" readonly></div>
+      <div class="field"><label>Ціна анкети $</label><input class="inp calc" id="mk_cpa" readonly></div>
+      <div class="field"><label>% у продаж (від анкет)</label><input class="inp" id="mk_sale_cvr" type="number" value="30" oninput="calcMini();updateSummary()"><div class="bench">20–40%</div></div>
+      <div class="field"><label>Кількість продажів</label><input class="inp calc" id="mk_main_sales" readonly></div>
+      <div class="field"><label>Середній чек $</label><input class="inp" id="mk_avg_check" type="number" value="350" oninput="calcMini();updateSummary()"></div>
+      <div class="field"><label>Сума продажів основного курсу $</label><input class="inp calc" id="mk_main_revenue" readonly></div>
+      <div class="field"><label>Окупність загальна воронки %</label><input class="inp calc" id="mk_total_roas" readonly></div>
+      <div class="field"><label>Факт продажів (вносиш)</label><input class="inp" id="mk_fact_sales" type="number" value="0" oninput="calcMini();updateSummary()"></div>
+    </div>
+  </div>
+  <div class="g4" id="mini-kpi"></div>
+</div>
+
+<!-- ═══ TELEGRAM ═══ -->
+<div id="tab-telegram" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Telegram канал</div>
+    <div class="sec-sub">Пости → кліки → анкети → продажі</div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Параметри каналу</div>
+      <div class="g2">
+        <div class="field"><label>Підписників каналу</label><input class="inp" id="tg_subs" type="number" value="3000" oninput="calcTelegram();updateSummary()"></div>
+        <div class="field"><label>К-сть прогріваючих постів</label><input class="inp" id="tg_posts" type="number" value="20" oninput="calcTelegram();updateSummary()"><div class="bench">Норма: 15–25/запуск</div></div>
+        <div class="field"><label>Середнє охоплення 1 поста %</label><input class="inp" id="tg_reach_pct" type="number" value="30" oninput="calcTelegram();updateSummary()"><div class="bench">Норма: 20–40% від бази</div></div>
+        <div class="field"><label>Охоплення 1 поста</label><input class="inp calc" id="tg_reach1" readonly></div>
+        <div class="field"><label>Загальне охоплення</label><input class="inp calc" id="tg_reach_total" readonly></div>
+        <div class="field"><label>Конверсія → клік %</label><input class="inp" id="tg_cvr1" type="number" value="8" oninput="calcTelegram();updateSummary()"><div class="bench">Норма: 5–12%</div></div>
+        <div class="field"><label>Переходів</label><input class="inp calc" id="tg_clicks" readonly></div>
+        <div class="field"><label>Конверсія клік → анкета %</label><input class="inp" id="tg_cvr2" type="number" value="25" oninput="calcTelegram();updateSummary()"><div class="bench">Норма: 20–30%</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Воронка продажів</div>
+      <div class="g2">
+        <div class="field"><label>Анкет з Telegram</label><input class="inp calc" id="tg_forms" readonly></div>
+        <div class="field"><label>Дійшли до діагностики %</label><input class="inp" id="tg_diag_cvr" type="number" value="70" oninput="calcTelegram();updateSummary()"><div class="bench">Норма: 65–75%</div></div>
+        <div class="field"><label>Діагностик</label><input class="inp calc" id="tg_diags" readonly></div>
+        <div class="field"><label>Конверсія діагностика → продаж %</label><input class="inp" id="tg_sale_cvr" type="number" value="25" oninput="calcTelegram();updateSummary()"><div class="bench">Норма: 20–30%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="tg_sales" readonly></div>
+        <div class="field"><label>Середній чек $</label><input class="inp" id="tg_avg_check" type="number" value="350" oninput="calcTelegram();updateSummary()"></div>
+        <div class="field"><label>Оборот з каналу $</label><input class="inp calc" id="tg_revenue" readonly></div>
+        <div class="field"><label>Факт продажів (вносиш)</label><input class="inp" id="tg_fact_sales" type="number" value="0" oninput="calcTelegram();updateSummary()"></div>
+      </div>
+    </div>
+  </div>
+  <div class="g4" id="tg-kpi"></div>
+</div>
+
+<!-- ═══ ПРЯМІ ЕФІРИ ═══ -->
+<div id="tab-live" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Прямі ефіри</div>
+    <div class="sec-sub">1–2 ефіри за запуск · реклама → реєстрації → зрителі → заявки → продажі</div>
+  </div>
+
+  <div class="mb16" style="display:flex;align-items:center;gap:16px;">
+    <div style="font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Кількість ефірів:</div>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+      <input type="radio" name="live_count" value="1" checked onchange="calcLive();updateSummary()" style="accent-color:var(--gold)"> 
+      <span style="font-size:12px;color:var(--text)">1 ефір</span>
+    </label>
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+      <input type="radio" name="live_count" value="2" onchange="calcLive();updateSummary()" style="accent-color:var(--gold)">
+      <span style="font-size:12px;color:var(--text)">2 ефіри</span>
+    </label>
+  </div>
+
+  <div class="g2 mb16" id="live-forms-container">
+    <!-- Ефір 1 -->
+    <div class="card">
+      <div class="card-title">📺 Ефір 1</div>
+      <div class="g2">
+        <div class="field"><label>Бюджет реклами $</label><input class="inp" id="lv1_budget" type="number" value="500" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>CPM $</label><input class="inp" id="lv1_cpm" type="number" value="7" step="0.1" oninput="calcLive();updateSummary()"><div class="bench">$5–12</div></div>
+        <div class="field"><label>CTR %</label><input class="inp" id="lv1_ctr" type="number" value="2" step="0.1" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Конверсія → реєстрація %</label><input class="inp" id="lv1_reg_cvr" type="number" value="28" oninput="calcLive();updateSummary()"><div class="bench">20–35%</div></div>
+        <div class="field"><label>Реєстрацій</label><input class="inp calc" id="lv1_regs" readonly></div>
+        <div class="field"><label>CPL реєстрації $</label><input class="inp calc" id="lv1_cpl" readonly></div>
+        <div class="field"><label>Дохідність на ефір %</label><input class="inp" id="lv1_show_pct" type="number" value="50" oninput="calcLive();updateSummary()"><div class="bench">40–60%</div></div>
+        <div class="field"><label>Зрителів</label><input class="inp calc" id="lv1_viewers" readonly></div>
+        <div class="field"><label>% зрит → заявка</label><input class="inp" id="lv1_app_cvr" type="number" value="10" oninput="calcLive();updateSummary()"><div class="bench">8–15%</div></div>
+        <div class="field"><label>Заявок</label><input class="inp calc" id="lv1_apps" readonly></div>
+        <div class="field"><label>% зрит → бронь</label><input class="inp" id="lv1_book_cvr" type="number" value="5" oninput="calcLive();updateSummary()"><div class="bench">3–8%</div></div>
+        <div class="field"><label>Бронів</label><input class="inp calc" id="lv1_books" readonly></div>
+        <div class="field"><label>% закритих бронів</label><input class="inp" id="lv1_close_cvr" type="number" value="50" oninput="calcLive();updateSummary()"><div class="bench">40–60%</div></div>
+        <div class="field"><label>Продажів ефір 1</label><input class="inp calc" id="lv1_sales" readonly></div>
+        <div class="field"><label>Факт продажів</label><input class="inp" id="lv1_fact" type="number" value="0" oninput="calcLive();updateSummary()"></div>
+      </div>
+    </div>
+
+    <!-- Ефір 2 -->
+    <div class="card" id="live2-card" style="opacity:.4;pointer-events:none;">
+      <div class="card-title">📺 Ефір 2 (дожимний)</div>
+      <div class="g2">
+        <div class="field"><label>Бюджет реклами $</label><input class="inp" id="lv2_budget" type="number" value="300" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>CPM $</label><input class="inp" id="lv2_cpm" type="number" value="7" step="0.1" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>CTR %</label><input class="inp" id="lv2_ctr" type="number" value="2" step="0.1" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Конверсія → реєстрація %</label><input class="inp" id="lv2_reg_cvr" type="number" value="28" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Реєстрацій</label><input class="inp calc" id="lv2_regs" readonly></div>
+        <div class="field"><label>CPL реєстрації $</label><input class="inp calc" id="lv2_cpl" readonly></div>
+        <div class="field"><label>Дохідність %</label><input class="inp" id="lv2_show_pct" type="number" value="45" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Зрителів</label><input class="inp calc" id="lv2_viewers" readonly></div>
+        <div class="field"><label>% зрит → заявка</label><input class="inp" id="lv2_app_cvr" type="number" value="12" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Заявок</label><input class="inp calc" id="lv2_apps" readonly></div>
+        <div class="field"><label>% зрит → бронь</label><input class="inp" id="lv2_book_cvr" type="number" value="6" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Бронів</label><input class="inp calc" id="lv2_books" readonly></div>
+        <div class="field"><label>% закритих бронів</label><input class="inp" id="lv2_close_cvr" type="number" value="55" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Продажів ефір 2</label><input class="inp calc" id="lv2_sales" readonly></div>
+        <div class="field"><label>Факт продажів</label><input class="inp" id="lv2_fact" type="number" value="0" oninput="calcLive();updateSummary()"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">Підсумок ефірів</div>
+    <div class="g2">
+      <div class="g2">
+        <div class="field"><label>Всього реєстрацій</label><input class="inp calc" id="lv_total_regs" readonly></div>
+        <div class="field"><label>Всього зрителів</label><input class="inp calc" id="lv_total_viewers" readonly></div>
+        <div class="field"><label>Всього заявок</label><input class="inp calc" id="lv_total_apps" readonly></div>
+        <div class="field"><label>Всього бронів</label><input class="inp calc" id="lv_total_books" readonly></div>
+        <div class="field"><label>Всього продажів</label><input class="inp calc" id="lv_total_sales" readonly></div>
+        <div class="field"><label>Середній чек $</label><input class="inp" id="lv_avg_check" type="number" value="350" oninput="calcLive();updateSummary()"></div>
+      </div>
+      <div class="g2">
+        <div class="field"><label>Оборот $</label><input class="inp calc" id="lv_revenue" readonly></div>
+        <div class="field"><label>Загальний бюджет $</label><input class="inp calc" id="lv_total_budget" readonly></div>
+        <div class="field"><label>ROAS %</label><input class="inp calc" id="lv_roas" readonly></div>
+        <div class="field"><label>$ на зрителя</label><input class="inp calc" id="lv_rev_per_viewer" readonly></div>
+        <div class="field"><label>Виручка ПЛАН $</label><input class="inp" id="lv_plan_rev" type="number" value="0" oninput="calcLive();updateSummary()"></div>
+        <div class="field"><label>Виручка ФАКТ $</label><input class="inp" id="lv_fact_rev" type="number" value="0" oninput="calcLive();updateSummary()"></div>
+      </div>
+    </div>
+  </div>
+  <div class="g4" id="live-kpi"></div>
+</div>
+
+<!-- ═══ ВЕБІНАР ═══ -->
+<div id="tab-webinar" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Вебінар / Автовебінар</div>
+    <div class="sec-sub">Активується з 3-го запуску · нижча дохідність, дешевший CPL</div>
+  </div>
+
+  <div class="card mb16" style="border-color:rgba(72,120,216,.3);">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div style="font-size:24px;">ℹ️</div>
+      <div style="font-size:12px;color:var(--text);">Вебінар активується з <strong style="color:var(--gold2)">3-го запуску</strong> (липень 2026). До того часу — поля для планування.</div>
+    </div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Реклама на вебінар</div>
+      <div class="g2">
+        <div class="field"><label>Бюджет $</label><input class="inp" id="wb_budget" type="number" value="800" oninput="calcWebinar();updateSummary()"></div>
+        <div class="field"><label>CPM $</label><input class="inp" id="wb_cpm" type="number" value="6" step="0.1" oninput="calcWebinar();updateSummary()"><div class="bench">$5–10 (дешевше ефіру)</div></div>
+        <div class="field"><label>CTR %</label><input class="inp" id="wb_ctr" type="number" value="1.8" step="0.1" oninput="calcWebinar();updateSummary()"></div>
+        <div class="field"><label>Конверсія → реєстрація %</label><input class="inp" id="wb_reg_cvr" type="number" value="32" oninput="calcWebinar();updateSummary()"><div class="bench">25–40%</div></div>
+        <div class="field"><label>Реєстрацій</label><input class="inp calc" id="wb_regs" readonly></div>
+        <div class="field"><label>CPL реєстрації $</label><input class="inp calc" id="wb_cpl" readonly></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Зрителі → продажі</div>
+      <div class="g2">
+        <div class="field"><label>Дохідність %</label><input class="inp" id="wb_show_pct" type="number" value="35" oninput="calcWebinar();updateSummary()"><div class="bench">25–40% (нижче ефіру)</div></div>
+        <div class="field"><label>Зрителів</label><input class="inp calc" id="wb_viewers" readonly></div>
+        <div class="field"><label>% зрит → заявка</label><input class="inp" id="wb_app_cvr" type="number" value="7" oninput="calcWebinar();updateSummary()"><div class="bench">5–10%</div></div>
+        <div class="field"><label>Заявок</label><input class="inp calc" id="wb_apps" readonly></div>
+        <div class="field"><label>% зрит → бронь</label><input class="inp" id="wb_book_cvr" type="number" value="3" oninput="calcWebinar();updateSummary()"><div class="bench">2–5%</div></div>
+        <div class="field"><label>Бронів</label><input class="inp calc" id="wb_books" readonly></div>
+        <div class="field"><label>% закритих бронів</label><input class="inp" id="wb_close_cvr" type="number" value="40" oninput="calcWebinar();updateSummary()"><div class="bench">30–50%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="wb_sales" readonly></div>
+        <div class="field"><label>Середній чек $</label><input class="inp" id="wb_avg_check" type="number" value="199" oninput="calcWebinar();updateSummary()"><div class="bench">Переважно Глядач</div></div>
+        <div class="field"><label>Оборот $</label><input class="inp calc" id="wb_revenue" readonly></div>
+        <div class="field"><label>ROAS %</label><input class="inp calc" id="wb_roas" readonly></div>
+        <div class="field"><label>Факт продажів</label><input class="inp" id="wb_fact_sales" type="number" value="0" oninput="calcWebinar();updateSummary()"></div>
+      </div>
+    </div>
+  </div>
+  <div class="g4" id="webinar-kpi"></div>
+</div>
+
+<!-- ═══ БАЗА ═══ -->
+<div id="tab-base" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">База</div>
+    <div class="sec-sub">4 сегменти · email + Telegram бот</div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Сегмент 1 — Основний канал (нові з реклами/органіки)</div>
+      <div class="g2">
+        <div class="field"><label>К-сть</label><input class="inp" id="bs1_count" type="number" value="300" oninput="calcBase();updateSummary()"></div>
+        <div class="field"><label>Open rate %</label><input class="inp" id="bs1_open" type="number" value="45" oninput="calcBase();updateSummary()"><div class="bench">35–55%</div></div>
+        <div class="field"><label>Прочитали</label><input class="inp calc" id="bs1_read" readonly></div>
+        <div class="field"><label>Конверсія → продаж %</label><input class="inp" id="bs1_cvr" type="number" value="8" oninput="calcBase();updateSummary()"><div class="bench">5–12%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="bs1_sales" readonly></div>
+      </div>
+      <div class="div"></div>
+      <div class="card-title">Сегмент 2 — Минулі учні</div>
+      <div class="g2">
+        <div class="field"><label>К-сть</label><input class="inp" id="bs2_count" type="number" value="0" oninput="calcBase();updateSummary()"></div>
+        <div class="field"><label>Open rate %</label><input class="inp" id="bs2_open" type="number" value="60" oninput="calcBase();updateSummary()"><div class="bench">50–70%</div></div>
+        <div class="field"><label>Прочитали</label><input class="inp calc" id="bs2_read" readonly></div>
+        <div class="field"><label>Конверсія → продаж %</label><input class="inp" id="bs2_cvr" type="number" value="28" oninput="calcBase();updateSummary()"><div class="bench">20–35%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="bs2_sales" readonly></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Сегмент 3 — Ліди що не купили (минулі)</div>
+      <div class="g2">
+        <div class="field"><label>К-сть</label><input class="inp" id="bs3_count" type="number" value="0" oninput="calcBase();updateSummary()"></div>
+        <div class="field"><label>Open rate %</label><input class="inp" id="bs3_open" type="number" value="48" oninput="calcBase();updateSummary()"><div class="bench">40–55%</div></div>
+        <div class="field"><label>Прочитали</label><input class="inp calc" id="bs3_read" readonly></div>
+        <div class="field"><label>Конверсія реактивації %</label><input class="inp" id="bs3_cvr" type="number" value="15" oninput="calcBase();updateSummary()"><div class="bench">10–25%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="bs3_sales" readonly></div>
+      </div>
+      <div class="div"></div>
+      <div class="card-title">Сегмент 4 — База ботів (підписники бота)</div>
+      <div class="g2">
+        <div class="field"><label>К-сть</label><input class="inp" id="bs4_count" type="number" value="200" oninput="calcBase();updateSummary()"></div>
+        <div class="field"><label>Open rate %</label><input class="inp" id="bs4_open" type="number" value="42" oninput="calcBase();updateSummary()"><div class="bench">35–50%</div></div>
+        <div class="field"><label>Прочитали</label><input class="inp calc" id="bs4_read" readonly></div>
+        <div class="field"><label>Конверсія %</label><input class="inp" id="bs4_cvr" type="number" value="7" oninput="calcBase();updateSummary()"><div class="bench">5–10%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="bs4_sales" readonly></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">Підсумок бази</div>
+    <div class="g4">
+      <div class="field"><label>Всього в базі</label><input class="inp calc" id="bs_total_count" readonly></div>
+      <div class="field"><label>Всього продажів</label><input class="inp calc" id="bs_total_sales" readonly></div>
+      <div class="field"><label>Середній чек $</label><input class="inp" id="bs_avg_check" type="number" value="350" oninput="calcBase();updateSummary()"></div>
+      <div class="field"><label>Оборот $</label><input class="inp calc" id="bs_revenue" readonly></div>
+    </div>
+  </div>
+  <div class="g4" id="base-kpi"></div>
+</div>
+
+<!-- ═══ ПАРТНЕРИ ═══ -->
+<div id="tab-partners" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">Партнери</div>
+    <div class="sec-sub">Чужа база → залучення → продажі · комісія 10–15%</div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">Параметри партнерської програми</div>
+      <div class="g2">
+        <div class="field"><label>К-сть партнерів</label><input class="inp" id="pt_count" type="number" value="2" oninput="calcPartners();updateSummary()"><div class="bench">Рекомендовано: 2–5</div></div>
+        <div class="field"><label>Середня база 1 партнера</label><input class="inp" id="pt_base" type="number" value="8000" oninput="calcPartners();updateSummary()"><div class="bench">5 000–20 000</div></div>
+        <div class="field"><label>Загальне охоплення</label><input class="inp calc" id="pt_total_reach" readonly></div>
+        <div class="field"><label>Конверсія база → перехід %</label><input class="inp" id="pt_cvr1" type="number" value="5" oninput="calcPartners();updateSummary()"><div class="bench">3–8%</div></div>
+        <div class="field"><label>Переходів</label><input class="inp calc" id="pt_clicks" readonly></div>
+        <div class="field"><label>Конверсія перехід → купив %</label><input class="inp" id="pt_cvr2" type="number" value="15" oninput="calcPartners();updateSummary()"><div class="bench">10–20%</div></div>
+        <div class="field"><label>Продажів</label><input class="inp calc" id="pt_sales" readonly></div>
+        <div class="field"><label>Середній чек $</label><input class="inp" id="pt_avg_check" type="number" value="280" oninput="calcPartners();updateSummary()"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Фінанси партнерської програми</div>
+      <div class="g2">
+        <div class="field"><label>Оборот до комісії $</label><input class="inp calc" id="pt_revenue_gross" readonly></div>
+        <div class="field"><label>Комісія партнеру %</label><input class="inp" id="pt_commission" type="number" value="12" oninput="calcPartners();updateSummary()"><div class="bench">10–15%</div></div>
+        <div class="field"><label>Сума комісії $</label><input class="inp calc" id="pt_commission_sum" readonly></div>
+        <div class="field"><label>Чистий оборот $</label><input class="inp calc" id="pt_revenue_net" readonly></div>
+        <div class="field"><label>Вартість 1 продажу $</label><input class="inp calc" id="pt_cost_per_sale" readonly></div>
+        <div class="field"><label>Факт продажів</label><input class="inp" id="pt_fact_sales" type="number" value="0" oninput="calcPartners();updateSummary()"></div>
+      </div>
+    </div>
+  </div>
+  <div class="g4" id="partners-kpi"></div>
+</div>
+
+<!-- ═══ LTV ═══ -->
+<div id="tab-ltv" class="page">
+  <div class="sec-hd">
+    <div class="sec-title">LTV</div>
+    <div class="sec-sub">Наступний потік · апгрейд тарифів під час навчання</div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">🔄 Перехід на наступний потік</div>
+    <div class="bench" style="margin-bottom:16px;font-size:11px;color:var(--text);">Скільки учасників поточного потоку куплять наступний запуск</div>
+    <div class="g3">
+      <div class="field"><label>Учасників поточного потоку (авто)</label><input class="inp calc" id="ltv_total_current" readonly></div>
+      <div class="field"><label>Перейшли на наступний потік %</label><input class="inp" id="ltv_next_pct" type="number" value="25" oninput="calcLTV();updateSummary()"><div class="bench">20–35%</div></div>
+      <div class="field"><label>Кількість що перейдуть</label><input class="inp calc" id="ltv_next_count" readonly></div>
+      <div class="field"><label>Середній чек наст. потоку $</label><input class="inp" id="ltv_next_check" type="number" value="350" oninput="calcLTV();updateSummary()"></div>
+      <div class="field"><label>Сума продажу $</label><input class="inp calc" id="ltv_next_rev" readonly></div>
+    </div>
+  </div>
+
+  <div class="g2 mb24">
+    <div class="card">
+      <div class="card-title">⬆️ Апгрейд на потоці: Тариф 1 → Тариф 2</div>
+      <div class="bench" style="margin-bottom:14px;font-size:11px;color:var(--text);">Глядач переходить на Пасажира під час навчання</div>
+      <div class="g2">
+        <div class="field"><label>Учасників Глядача (авто)</label><input class="inp calc" id="ltv_tier1_count" readonly></div>
+        <div class="field"><label>% апгрейду Тариф 1 → 2</label><input class="inp" id="ltv_up1_cvr" type="number" value="20" oninput="calcLTV();updateSummary()"><div class="bench">15–25%</div></div>
+        <div class="field"><label>К-сть апгрейдів</label><input class="inp calc" id="ltv_up1_count" readonly></div>
+        <div class="field"><label>Доплата $ (Т2 мінус Т1)</label><input class="inp calc" id="ltv_up1_diff" readonly></div>
+        <div class="field"><label>Оборот апгрейду $</label><input class="inp calc" id="ltv_up1_rev" readonly></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⬆️ Апгрейд на потоці: Тариф 2 → Тариф 3</div>
+      <div class="bench" style="margin-bottom:14px;font-size:11px;color:var(--text);">Пасажир переходить на Вцілілого під час або після навчання</div>
+      <div class="g2">
+        <div class="field"><label>Учасників Пасажира (авто)</label><input class="inp calc" id="ltv_tier2_count" readonly></div>
+        <div class="field"><label>% апгрейду Тариф 2 → 3</label><input class="inp" id="ltv_up2_cvr" type="number" value="12" oninput="calcLTV();updateSummary()"><div class="bench">8–20%</div></div>
+        <div class="field"><label>К-сть апгрейдів</label><input class="inp calc" id="ltv_up2_count" readonly></div>
+        <div class="field"><label>Доплата $ (Т3 мінус Т2)</label><input class="inp calc" id="ltv_up2_diff" readonly></div>
+        <div class="field"><label>Оборот апгрейду $</label><input class="inp calc" id="ltv_up2_rev" readonly></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb24">
+    <div class="card-title">Підсумок LTV</div>
+    <div class="g4">
+      <div class="field"><label>Всього LTV продажів</label><input class="inp calc" id="ltv_total_sales" readonly></div>
+      <div class="field"><label>Загальний LTV оборот $</label><input class="inp calc" id="ltv_total_rev" readonly></div>
+      <div class="field"><label>LTV % від основного обороту</label><input class="inp calc" id="ltv_pct_main" readonly></div>
+      <div class="field"><label>Факт LTV продажів</label><input class="inp" id="ltv_fact_sales" type="number" value="0" oninput="calcLTV();updateSummary()"></div>
+    </div>
+  </div>
+  <div class="g4" id="ltv-kpi"></div>
+</div>
+<script>
+// ══════════════════ UTILS ══════════════════
+const g = id => parseFloat(document.getElementById(id)?.value) || 0;
+const s = (id, v) => { const el = document.getElementById(id); if(el) el.value = typeof v === 'number' ? (Number.isInteger(v) ? v : +v.toFixed(2)) : v; };
+const pct = (a, b) => b > 0 ? +((a/b)*100).toFixed(1) : 0;
+const fmt$ = n => '$' + Math.round(n).toLocaleString('en');
+const fmtN = n => Math.round(n).toLocaleString('en');
+const rnd = n => Math.round(n);
+
+// ══════════════════ CURRENCY ══════════════════
+function updateCurrency() {
+  const uah = g('usd_uah'), eur_uah = g('eur_uah'), eur_usd = g('eur_usd');
+  document.getElementById('c-usd-uah').textContent = uah;
+  document.getElementById('c-eur-usd').textContent = eur_usd;
+  document.getElementById('c-eur-uah').textContent = eur_uah;
+}
+
+// ══════════════════ CHANNELS STATE ══════════════════
+const CH = {
+  insta: { name:'Instagram', icon:'📱', sales:0, revenue:0, fact:0 },
+  mini:  { name:'Міні-курс', icon:'🎓', sales:0, revenue:0, fact:0 },
+  tg:    { name:'Telegram',  icon:'💬', sales:0, revenue:0, fact:0 },
+  live:  { name:'Ефіри',     icon:'📺', sales:0, revenue:0, fact:0 },
+  web:   { name:'Вебінар',   icon:'🤖', sales:0, revenue:0, fact:0 },
+  base:  { name:'База',      icon:'📬', sales:0, revenue:0, fact:0 },
+  part:  { name:'Партнери',  icon:'🤝', sales:0, revenue:0, fact:0 },
+  ltv:   { name:'LTV',       icon:'🔄', sales:0, revenue:0, fact:0 },
+};
+
+// ══════════════════ INSTAGRAM ══════════════════
+function calcInsta() {
+  // Гілка A
+  const posts_a = g('ig_a_posts'), reach1_a = g('ig_a_reach1');
+  const reach_total_a = posts_a * reach1_a;
+  const lm_clicks = rnd(reach_total_a * g('ig_a_cvr1')/100);
+  const lm_got = rnd(lm_clicks * g('ig_a_cvr2')/100);
+  const forms_a = rnd(lm_got * g('ig_a_cvr3')/100);
+  const sales_a = rnd(forms_a * g('ig_a_cvr4')/100);
+  s('ig_a_reach_total', reach_total_a);
+  s('ig_a_lm_clicks', lm_clicks);
+  s('ig_a_lm_got', lm_got);
+  s('ig_a_forms', forms_a);
+  s('ig_a_sales', sales_a);
+
+  // Гілка B
+  const posts_b = g('ig_b_posts'), reach1_b = g('ig_b_reach1');
+  const reach_total_b = posts_b * reach1_b;
+  const forms_b = rnd(reach_total_b * g('ig_b_cvr1')/100);
+  const sales_b = rnd(forms_b * g('ig_b_cvr2')/100);
+  s('ig_b_reach_total', reach_total_b);
+  s('ig_b_forms', forms_b);
+  s('ig_b_sales', sales_b);
+
+  const total_forms = forms_a + forms_b;
+  const total_sales = sales_a + sales_b;
+  const avg = g('ig_avg_check');
+  const revenue = total_sales * avg;
+  const fact_sales = g('ig_fact_sales');
+  const fact_rev = fact_sales * avg;
+
+  s('ig_total_forms', total_forms);
+  s('ig_total_sales', total_sales);
+  s('ig_revenue', rnd(revenue));
+  s('ig_fact_rev', rnd(fact_rev));
+
+  CH.insta.sales = total_sales;
+  CH.insta.revenue = revenue;
+  CH.insta.fact = fact_sales;
+
+  document.getElementById('tn-insta').textContent = fmt$(revenue);
+
+  renderKPI('insta-kpi', [
+    {l:'Охоплення', v:fmtN(reach_total_a+reach_total_b)},
+    {l:'Анкет', v:fmtN(total_forms)},
+    {l:'Продажів план', v:fmtN(total_sales)},
+    {l:'Оборот', v:fmt$(revenue), green:true},
+  ]);
+}
+
+// ══════════════════ МІНІ-КУРС ══════════════════
+function calcMini() {
+  const budget = g('mk_budget'), cpm = g('mk_cpm'), ctr = g('mk_ctr');
+  const reach = rnd(budget / cpm * 1000);
+  const clicks = rnd(reach * ctr / 100);
+  const cpc = clicks > 0 ? +(budget / clicks).toFixed(2) : 0;
+  // конверт лендінгу = вхід в бот / кліки
+  const bot_in = rnd(clicks * g('mk_bot_cvr') / 100);
+  const buyers = rnd(bot_in * g('mk_buy_cvr') / 100);
+  const mk_price = g('mk_price');
+  const mk_rev = buyers * mk_price;
+  const cpp = buyers > 0 ? +(budget / buyers).toFixed(2) : 0;
+  const roas_mk = budget > 0 ? +(mk_rev / budget * 100).toFixed(0) : 0;
+  const mk_profit = mk_rev - budget;
+
+  s('mk_reach', reach);
+  s('mk_clicks', clicks);
+  s('mk_cpc', cpc);
+  s('mk_bot_in', bot_in);
+  s('mk_buyers', buyers);
+  s('mk_cpp', cpp);
+  s('mk_mk_revenue', rnd(mk_rev));
+  s('mk_roas', roas_mk + '%');
+  s('mk_profit', rnd(mk_profit));
+
+  // Воронка в основний курс
+  const forms = rnd(buyers * g('mk_forms_pct_inp') / 100);
+  const cpa = forms > 0 ? +(budget / forms).toFixed(2) : 0;
+  const main_sales = rnd(forms * g('mk_sale_cvr') / 100);
+  const avg = g('mk_avg_check');
+  const main_rev = main_sales * avg;
+  const total_rev = mk_rev + main_rev;
+  const total_roas = budget > 0 ? +(total_rev / budget * 100).toFixed(0) : 0;
+
+  s('mk_forms', forms);
+  s('mk_cpa', cpa);
+  s('mk_main_sales', main_sales);
+  s('mk_main_revenue', rnd(main_rev));
+  s('mk_total_roas', total_roas + '%');
+
+  // Зберігаємо бюджет МК і прибуток для вкладки Параметри
+  window._mk_budget = budget;
+  window._mk_profit = mk_profit;
+
+  CH.mini.sales = main_sales;
+  CH.mini.revenue = main_rev;
+  CH.mini.fact = g('mk_fact_sales');
+  document.getElementById('tn-mini').textContent = fmt$(main_rev);
+
+  renderKPI('mini-kpi', [
+    {l:'Покупок МК', v:fmtN(buyers)},
+    {l:'CPP $', v:fmt$(cpp)},
+    {l:'Продажів курсу', v:fmtN(main_sales)},
+    {l:'ROAS воронки', v:total_roas+'%', green:total_roas>=200},
+  ]);
+}
+
+// ══════════════════ TELEGRAM ══════════════════
+function calcTelegram() {
+  const subs = g('tg_subs'), posts = g('tg_posts');
+  const reach1 = rnd(subs * g('tg_reach_pct')/100);
+  const reach_total = reach1 * posts;
+  const clicks = rnd(reach_total * g('tg_cvr1')/100);
+  const forms = rnd(clicks * g('tg_cvr2')/100);
+  const diags = rnd(forms * g('tg_diag_cvr')/100);
+  const sales = rnd(diags * g('tg_sale_cvr')/100);
+  const avg = g('tg_avg_check');
+  const revenue = sales * avg;
+  const fact = g('tg_fact_sales');
+
+  s('tg_reach1', reach1); s('tg_reach_total', reach_total);
+  s('tg_clicks', clicks); s('tg_forms', forms);
+  s('tg_diags', diags); s('tg_sales', sales);
+  s('tg_revenue', rnd(revenue));
+
+  CH.tg.sales = sales; CH.tg.revenue = revenue; CH.tg.fact = fact;
+  document.getElementById('tn-tg').textContent = fmt$(revenue);
+
+  renderKPI('tg-kpi', [
+    {l:'Охоплення', v:fmtN(reach_total)},
+    {l:'Анкет', v:fmtN(forms)},
+    {l:'Продажів', v:fmtN(sales)},
+    {l:'Оборот', v:fmt$(revenue), green:true},
+  ]);
+}
+
+// ══════════════════ ПРЯМІ ЕФІРИ ══════════════════
+function calcLive() {
+  const cnt = document.querySelector('input[name="live_count"]:checked').value;
+  const live2 = document.getElementById('live2-card');
+  if(live2) { live2.style.opacity = cnt==='2'?'1':'0.4'; live2.style.pointerEvents = cnt==='2'?'auto':'none'; }
+
+  function calcOne(pfx) {
+    const budget = g(pfx+'_budget'), cpm = g(pfx+'_cpm'), ctr = g(pfx+'_ctr');
+    const reach = rnd(budget/cpm*1000);
+    const clicks = rnd(reach*ctr/100);
+    const regs = rnd(clicks * g(pfx+'_reg_cvr')/100);
+    const cpl = regs > 0 ? +(budget/regs).toFixed(2) : 0;
+    const viewers = rnd(regs * g(pfx+'_show_pct')/100);
+    const apps = rnd(viewers * g(pfx+'_app_cvr')/100);
+    const books = rnd(viewers * g(pfx+'_book_cvr')/100);
+    const sales = rnd(books * g(pfx+'_close_cvr')/100);
+    s(pfx+'_regs', regs); s(pfx+'_cpl', cpl);
+    s(pfx+'_viewers', viewers); s(pfx+'_apps', apps);
+    s(pfx+'_books', books); s(pfx+'_sales', sales);
+    return {budget, regs, viewers, apps, books, sales};
+  }
+
+  const e1 = calcOne('lv1');
+  const e2 = cnt==='2' ? calcOne('lv2') : {budget:0,regs:0,viewers:0,apps:0,books:0,sales:0};
+
+  const total_regs = e1.regs + e2.regs;
+  const total_viewers = e1.viewers + e2.viewers;
+  const total_apps = e1.apps + e2.apps;
+  const total_books = e1.books + e2.books;
+  const total_sales = e1.sales + e2.sales;
+  const total_budget = e1.budget + e2.budget;
+  const avg = g('lv_avg_check');
+  const revenue = total_sales * avg;
+  const roas = total_budget > 0 ? +(revenue/total_budget*100).toFixed(0) : 0;
+  const rev_per_viewer = total_viewers > 0 ? +(revenue/total_viewers).toFixed(2) : 0;
+
+  s('lv_total_regs', total_regs); s('lv_total_viewers', total_viewers);
+  s('lv_total_apps', total_apps); s('lv_total_books', total_books);
+  s('lv_total_sales', total_sales); s('lv_total_budget', total_budget);
+  s('lv_revenue', rnd(revenue)); s('lv_roas', roas+'%');
+  s('lv_rev_per_viewer', rev_per_viewer);
+
+  CH.live.sales = total_sales; CH.live.revenue = revenue;
+  CH.live.fact = g('lv1_fact') + (cnt==='2' ? g('lv2_fact') : 0);
+  document.getElementById('tn-live').textContent = fmt$(revenue);
+
+  renderKPI('live-kpi', [
+    {l:'Реєстрацій', v:fmtN(total_regs)},
+    {l:'Зрителів', v:fmtN(total_viewers)},
+    {l:'Продажів', v:fmtN(total_sales)},
+    {l:'ROAS %', v:roas+'%', green:roas>=300},
+  ]);
+}
+
+// ══════════════════ ВЕБІНАР ══════════════════
+function calcWebinar() {
+  const budget=g('wb_budget'), cpm=g('wb_cpm'), ctr=g('wb_ctr');
+  const reach=rnd(budget/cpm*1000);
+  const clicks=rnd(reach*ctr/100);
+  const regs=rnd(clicks*g('wb_reg_cvr')/100);
+  const cpl=regs>0?+(budget/regs).toFixed(2):0;
+  const viewers=rnd(regs*g('wb_show_pct')/100);
+  const apps=rnd(viewers*g('wb_app_cvr')/100);
+  const books=rnd(viewers*g('wb_book_cvr')/100);
+  const sales=rnd(books*g('wb_close_cvr')/100);
+  const avg=g('wb_avg_check');
+  const revenue=sales*avg;
+  const roas=budget>0?+(revenue/budget*100).toFixed(0):0;
+
+  s('wb_regs',regs); s('wb_cpl',cpl); s('wb_viewers',viewers);
+  s('wb_apps',apps); s('wb_books',books); s('wb_sales',sales);
+  s('wb_revenue',rnd(revenue)); s('wb_roas',roas+'%');
+
+  CH.web.sales=sales; CH.web.revenue=revenue; CH.web.fact=g('wb_fact_sales');
+  document.getElementById('tn-web').textContent=fmt$(revenue);
+
+  renderKPI('webinar-kpi',[
+    {l:'Реєстрацій',v:fmtN(regs)},
+    {l:'Зрителів',v:fmtN(viewers)},
+    {l:'Продажів',v:fmtN(sales)},
+    {l:'ROAS %',v:roas+'%',green:roas>=200},
+  ]);
+}
+
+// ══════════════════ БАЗА ══════════════════
+function calcBase() {
+  function seg(pfx) {
+    const count=g(pfx+'_count'), open=g(pfx+'_open'), cvr=g(pfx+'_cvr');
+    const read=rnd(count*open/100);
+    const sales=rnd(read*cvr/100);
+    s(pfx+'_read',read); s(pfx+'_sales',sales);
+    return {count,sales};
+  }
+  const r1=seg('bs1'),r2=seg('bs2'),r3=seg('bs3'),r4=seg('bs4');
+  const total_count=r1.count+r2.count+r3.count+r4.count;
+  const total_sales=r1.sales+r2.sales+r3.sales+r4.sales;
+  const avg=g('bs_avg_check');
+  const revenue=total_sales*avg;
+
+  s('bs_total_count',total_count); s('bs_total_sales',total_sales);
+  s('bs_revenue',rnd(revenue));
+
+  CH.base.sales=total_sales; CH.base.revenue=revenue; CH.base.fact=0;
+  document.getElementById('tn-base').textContent=fmt$(revenue);
+
+  renderKPI('base-kpi',[
+    {l:'Всього в базі',v:fmtN(total_count)},
+    {l:'Сегментів',v:'4'},
+    {l:'Продажів',v:fmtN(total_sales)},
+    {l:'Оборот',v:fmt$(revenue),green:true},
+  ]);
+}
+
+// ══════════════════ ПАРТНЕРИ ══════════════════
+function calcPartners() {
+  const cnt=g('pt_count'), base=g('pt_base');
+  const reach=cnt*base;
+  const clicks=rnd(reach*g('pt_cvr1')/100);
+  const sales=rnd(clicks*g('pt_cvr2')/100);
+  const avg=g('pt_avg_check');
+  const rev_gross=sales*avg;
+  const comm_pct=g('pt_commission');
+  const comm_sum=rev_gross*comm_pct/100;
+  const rev_net=rev_gross-comm_sum;
+  const cost_per_sale=sales>0?+(comm_sum/sales).toFixed(2):0;
+
+  s('pt_total_reach',reach); s('pt_clicks',clicks); s('pt_sales',sales);
+  s('pt_revenue_gross',rnd(rev_gross)); s('pt_commission_sum',rnd(comm_sum));
+  s('pt_revenue_net',rnd(rev_net)); s('pt_cost_per_sale',cost_per_sale);
+
+  CH.part.sales=sales; CH.part.revenue=rev_net; CH.part.fact=g('pt_fact_sales');
+  document.getElementById('tn-part').textContent=fmt$(rev_net);
+
+  renderKPI('partners-kpi',[
+    {l:'Партнерів',v:cnt},
+    {l:'Охоплення',v:fmtN(reach)},
+    {l:'Продажів',v:fmtN(sales)},
+    {l:'Чистий оборот',v:fmt$(rev_net),green:true},
+  ]);
+}
+
+// ══════════════════ LTV ══════════════════
+function calcLTV() {
+  const p1=g('p1'), p2=g('p2'), p3=g('p3');
+  // Учасники поточного потоку — з параметрів (вносяться вручну)
+  const n1=g('n1'), n2=g('n2'), n3=g('n3');
+  const total_current = n1 + n2 + n3;
+
+  s('ltv_total_current', total_current);
+  s('ltv_tier1_count', n1);
+  s('ltv_tier2_count', n2);
+
+  // Перехід на наступний потік
+  const next_pct = g('ltv_next_pct');
+  const next_count = rnd(total_current * next_pct / 100);
+  const next_check = g('ltv_next_check');
+  const next_rev = next_count * next_check;
+  s('ltv_next_count', next_count);
+  s('ltv_next_rev', rnd(next_rev));
+
+  // Апгрейд Т1 → Т2
+  const up1 = rnd(n1 * g('ltv_up1_cvr') / 100);
+  const diff1 = Math.max(0, p2 - p1);
+  const up1_rev = up1 * diff1;
+  s('ltv_up1_count', up1); s('ltv_up1_diff', diff1); s('ltv_up1_rev', rnd(up1_rev));
+
+  // Апгрейд Т2 → Т3
+  const up2 = rnd(n2 * g('ltv_up2_cvr') / 100);
+  const diff2 = Math.max(0, p3 - p2);
+  const up2_rev = up2 * diff2;
+  s('ltv_up2_count', up2); s('ltv_up2_diff', diff2); s('ltv_up2_rev', rnd(up2_rev));
+
+  const total_ltv_sales = next_count + up1 + up2;
+  const total_ltv_rev = next_rev + up1_rev + up2_rev;
+  const main_rev = CH.insta.revenue + CH.mini.revenue + CH.tg.revenue +
+                   CH.live.revenue + CH.web.revenue + CH.base.revenue + CH.part.revenue;
+  const ltv_pct = main_rev > 0 ? +(total_ltv_rev/main_rev*100).toFixed(1) : 0;
+
+  s('ltv_total_sales', total_ltv_sales);
+  s('ltv_total_rev', rnd(total_ltv_rev));
+  s('ltv_pct_main', ltv_pct+'%');
+
+  CH.ltv.sales = total_ltv_sales;
+  CH.ltv.revenue = total_ltv_rev;
+  CH.ltv.fact = g('ltv_fact_sales');
+  const tnLtv = document.getElementById('tn-ltv');
+  if(tnLtv) tnLtv.textContent = fmt$(total_ltv_rev);
+
+  renderKPI('ltv-kpi',[
+    {l:'Наступний потік', v:fmtN(next_count)},
+    {l:'Апгрейд Т1→Т2', v:fmtN(up1)},
+    {l:'Апгрейд Т2→Т3', v:fmtN(up2)},
+    {l:'LTV оборот', v:fmt$(total_ltv_rev), green:true},
+  ]);
+}
+
+// ══════════════════ SETTINGS ══════════════════
+function calcSettings() {
+  const n1=g('n1'), n2=g('n2'), n3_val=g('n3');
+  const total = n1 + n2 + n3_val;
+  const p1=g('p1'), p2=g('p2'), p3=g('p3');
+  const tiers_rev = n1*p1 + n2*p2 + n3_val*p3;
+  const avg_check = total > 0 ? tiers_rev/total : 0;
+  s('total_parts', total);
+  s('tiers_rev', rnd(tiers_rev));
+  s('avg_check_show', rnd(avg_check));
+
+  const mk_budget = window._mk_budget || 0;
+  const mk_profit = window._mk_profit || 0;
+  s('c_mini_auto', rnd(mk_budget));
+  s('c_mini_profit_show', rnd(mk_profit));
+  s('c_ads_total', rnd(g('c_ads') + mk_budget));
+
+  // Планова фінансова модель (від учасників вручну)
+  const fin = calcFinancePlanned();
+  const qr = document.getElementById('settings-quick');
+  if(qr) qr.innerHTML = `
+    <div class="rbox"><div class="rl">Учасників</div><div class="rv">${fmtN(total)}</div></div>
+    <div class="rbox" style="background:rgba(200,160,64,.07)"><div class="rl">Оборот (план)</div><div class="rv" style="font-size:24px;color:var(--gold2)">${fmt$(fin.rev)}</div></div>
+    <div class="rbox green"><div class="rl">Чистий прибуток</div><div class="rv" style="font-size:24px">${fmt$(fin.net)}</div></div>
+    <div class="rbox blue"><div class="rl">Продюсер ${g('prod_pct')}%</div><div class="rv" style="font-size:24px">${fmt$(fin.prod)}</div></div>
+  `;
+
+  // Детальна планова фінмодель у Параметрах
+  const sf = document.getElementById('settings-finance');
+  if(sf) {
+    const margin = fin.rev > 0 ? +(fin.net/fin.rev*100).toFixed(0) : 0;
+    const row = (label, val, color) =>
+      `<div style="display:flex;justify-content:space-between;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid rgba(200,160,64,.06)">
+        <span style="font-size:11px;color:var(--muted)">${label}</span>
+        <span style="font-family:'IBM Plex Mono';font-size:14px;color:${color||'var(--white)'}">${val}</span>
+      </div>`;
+    sf.innerHTML =
+      `<div class="g2">
+        <div>
+          ${row('Оборот (тарифи)', fmt$(fin.rev))}
+          ${row('— Проджект (ставка)', '-'+fmt$(g('c_pm')),'var(--red)')}
+          ${row('— Таргетолог', '-'+fmt$(g('c_targ')),'var(--red)')}
+          ${row('— Кваліфікатор', '-'+fmt$(g('c_qual')),'var(--red)')}
+          ${row('— Наставник', '-'+fmt$(g('c_mentor')),'var(--red)')}
+          ${row('— Інші витрати', '-'+fmt$(g('c_other')),'var(--red)')}
+          ${row('— Реклама (осн.+МК-прибМК)', '-'+fmt$(fin.ads_cost),'var(--red)')}
+          ${row('— Змінні (проджект%+продажі%)', '-'+fmt$(fin.variable),'var(--red)')}
+        </div>
+        <div>
+          <div style="background:rgba(61,184,120,.07);border:1px solid rgba(61,184,120,.25);padding:16px;margin-bottom:12px;text-align:center">
+            <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Чистий прибуток (${margin}%)</div>
+            <div style="font-family:'Bebas Neue';font-size:42px;color:var(--green);line-height:1">${fmt$(fin.net)}</div>
+          </div>
+          <div style="background:rgba(72,120,216,.07);border:1px solid rgba(72,120,216,.25);padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--muted)">Вікторія (${g('exp_pct')}%)</span>
+            <span style="font-family:'IBM Plex Mono';font-size:18px;color:var(--white)">${fmt$(fin.exp)}</span>
+          </div>
+          <div style="background:rgba(200,160,64,.07);border:1px solid rgba(200,160,64,.25);padding:12px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--muted)">Продюсер (${g('prod_pct')}%)</span>
+            <span style="font-family:'IBM Plex Mono';font-size:18px;color:var(--gold2)">${fmt$(fin.prod)}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+}
+
+// ПЛАНОВА фінмодель — від ручних учасників n1/n2/n3
+function calcFinancePlanned() {
+  const n1=g('n1'), n2=g('n2'), n3=g('n3');
+  const p1=g('p1'), p2=g('p2'), p3=g('p3');
+  const rev = n1*p1 + n2*p2 + n3*p3;
+  const mk_budget = window._mk_budget || 0;
+  const mk_profit = window._mk_profit || 0;
+  const ads_cost = g('c_ads') + mk_budget - Math.max(0, mk_profit);
+  const fixed = g('c_pm') + g('c_targ') + g('c_qual') + g('c_mentor') + g('c_other') + ads_cost;
+  const variable = rev * (g('c_pm_pct') + g('c_sales')) / 100;
+  const costs = fixed + variable;
+  const net = rev - costs;
+  const exp = net * g('exp_pct') / 100;
+  const prod = net * g('prod_pct') / 100;
+  return {rev, fixed, variable, ads_cost, costs, net, exp, prod};
+}
+
+// РЕАЛЬНА фінмодель — від сумарного обороту по каналах
+function calcFinanceReal(totalChannelsRev) {
+  const mk_budget = window._mk_budget || 0;
+  const mk_profit = window._mk_profit || 0;
+  const ads_cost = g('c_ads') + mk_budget - Math.max(0, mk_profit);
+  const fixed = g('c_pm') + g('c_targ') + g('c_qual') + g('c_mentor') + g('c_other') + ads_cost;
+  const variable = totalChannelsRev * (g('c_pm_pct') + g('c_sales')) / 100;
+  const costs = fixed + variable;
+  const net = totalChannelsRev - costs;
+  const exp = net * g('exp_pct') / 100;
+  const prod = net * g('prod_pct') / 100;
+  return {rev: totalChannelsRev, fixed, variable, ads_cost, costs, net, exp, prod};
+}
+
+// ══════════════════ SUMMARY ══════════════════
+function updateSummary() {
+  const totalSales = Object.values(CH).reduce((a,c)=>a+c.sales,0);
+  const totalRev   = Object.values(CH).reduce((a,c)=>a+c.revenue,0);
+  const totalFact  = Object.values(CH).reduce((a,c)=>a+c.fact,0);
+
+  // Реальна фінмодель — від суми обороту всіх каналів
+  const fin = calcFinanceReal(totalRev);
+
+  // KPI рядок
+  const kpi = document.getElementById('sum-kpi');
+  if(kpi) kpi.innerHTML = `
+    <div class="rbox"><div class="rl">Продажів (план)</div><div class="rv">${fmtN(totalSales)}</div></div>
+    <div class="rbox" style="background:rgba(200,160,64,.07)"><div class="rl">Оборот всіх каналів</div><div class="rv" style="font-size:24px;color:var(--gold2)">${fmt$(totalRev)}</div></div>
+    <div class="rbox ${fin.net>=0?'green':'red'}"><div class="rl">Чистий прибуток</div><div class="rv" style="font-size:24px">${fmt$(fin.net)}</div></div>
+    <div class="rbox blue"><div class="rl">Продюсер (${g('prod_pct')}%)</div><div class="rv" style="font-size:24px">${fmt$(fin.prod)}</div></div>
+    <div class="rbox"><div class="rl">Вікторія (${g('exp_pct')}%)</div><div class="rv" style="font-size:24px">${fmt$(fin.exp)}</div></div>
+  `;
+
+  // Таблиця каналів
+  const ct = document.getElementById('sum-channels-table');
+  if(ct) {
+    const maxRev = Math.max(...Object.values(CH).map(c=>c.revenue), 1);
+    ct.innerHTML = `<thead><tr><th>Канал</th><th>Продажів</th><th>Оборот</th><th>Частка</th><th>Факт</th></tr></thead><tbody>`+
+      Object.entries(CH).map(([k,c])=>`<tr>
+        <td><div style="display:flex;align-items:center;gap:8px">${c.icon} <span style="color:var(--white)">${c.name}</span></div></td>
+        <td class="num">${fmtN(c.sales)}</td>
+        <td class="num gold">${fmt$(c.revenue)}</td>
+        <td><div style="display:flex;align-items:center;gap:8px">
+          <div class="pb-wrap" style="width:80px"><div class="pb" style="width:${pct(c.revenue,maxRev)}%"></div></div>
+          <span style="font-size:11px;color:var(--muted)">${pct(c.revenue,totalRev)}%</span>
+        </div></td>
+        <td class="num ${c.fact>=c.sales&&c.sales>0?'green':c.fact>0?'red':''}">${fmtN(c.fact)}</td>
+      </tr>`).join('') +
+      `<tr class="sum"><td><strong>РАЗОМ</strong></td><td class="num">${fmtN(totalSales)}</td><td class="num">${fmt$(totalRev)}</td><td>100%</td><td class="num">${fmtN(totalFact)}</td></tr></tbody>`;
+  }
+
+  // Реальна фінансова модель (від обороту каналів)
+  const sfr = document.getElementById('sum-finance-real');
+  if(sfr) {
+    const margin = fin.rev > 0 ? +(fin.net/fin.rev*100).toFixed(0) : 0;
+    const row = (label, val, color) =>
+      `<div style="display:flex;justify-content:space-between;margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid rgba(200,160,64,.06)">
+        <span style="font-size:11px;color:var(--muted)">${label}</span>
+        <span style="font-family:'IBM Plex Mono';font-size:14px;color:${color||'var(--white)'}">${val}</span>
+      </div>`;
+    sfr.innerHTML =
+      `<div class="g2">
+        <div>
+          ${row('Оборот (всі канали)', fmt$(fin.rev), 'var(--gold2)')}
+          ${row('— Команда (фіксована)', '-'+fmt$(g('c_pm')+g('c_targ')+g('c_qual')+g('c_mentor')+g('c_other')),'var(--red)')}
+          ${row('— Реклама (осн.+МК-прибМК)', '-'+fmt$(fin.ads_cost),'var(--red)')}
+          ${row('— Змінні (проджект%+продажі%)', '-'+fmt$(fin.variable),'var(--red)')}
+          ${row('Всього витрат', '-'+fmt$(fin.costs),'var(--red)')}
+        </div>
+        <div>
+          <div style="background:rgba(61,184,120,.07);border:1px solid rgba(61,184,120,.25);padding:16px;margin-bottom:12px;text-align:center">
+            <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Чистий прибуток (${margin}%)</div>
+            <div style="font-family:'Bebas Neue';font-size:42px;color:${fin.net>=0?'var(--green)':'var(--red)'};line-height:1">${fmt$(fin.net)}</div>
+          </div>
+          <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--muted)">Вікторія (${g('exp_pct')}%)</span>
+            <span style="font-family:'IBM Plex Mono';font-size:18px;color:var(--white)">${fmt$(fin.exp)}</span>
+          </div>
+          <div style="background:rgba(200,160,64,.07);border:1px solid rgba(200,160,64,.25);padding:12px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--muted)">Продюсер (${g('prod_pct')}%)</span>
+            <span style="font-family:'IBM Plex Mono';font-size:18px;color:var(--gold2)">${fmt$(fin.prod)}</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // Воронка (динамічна на основі реальних даних каналів)
+  const fv = document.getElementById('sum-funnel');
+  if(fv) {
+    const mk_buyers = g('mk_buyers') || 0;
+    const lv_regs = g('lv_total_regs') || 0;
+    const wb_regs = g('wb_regs') || 0;
+    const ig_forms = g('ig_total_forms') || 0;
+    const tg_forms = g('tg_forms') || 0;
+    const bs_total = g('bs_total_count') || 0;
+    const total_reach_est = (g('ig_a_reach_total')||0) + (g('ig_b_reach_total')||0) + (g('tg_reach_total')||0) + (g('mk_reach')||0);
+    const total_leads = lv_regs + wb_regs + ig_forms + tg_forms + mk_buyers;
+
+    const stages=[
+      {n:'Охоплення (оцінка)', v: Math.max(total_reach_est, totalSales*500)},
+      {n:'Ліди / реєстрації', v: Math.max(total_leads, totalSales*20)},
+      {n:'Анкети / діагностики', v: Math.max(ig_forms+tg_forms, totalSales*5)},
+      {n:'Покупки', v: totalSales},
+    ];
+    const max = stages[0].v || 1;
+    fv.innerHTML = stages.map((st,i)=>`
+      ${i>0?`<div class="funnel-arrow">↓</div>`:''}
+      <div class="funnel-step">
+        <div class="fs-name">${st.n}</div>
+        <div class="fs-num">${fmtN(st.v)}</div>
+        <div class="fs-bar"><div class="pb-wrap"><div class="pb" style="width:${(st.v/max*100).toFixed(1)}%"></div></div></div>
+        <div class="fs-conv">${i>0?pct(st.v,stages[i-1].v)+'%':''}</div>
+      </div>
+    `).join('');
+  }
+
+  // Розподіл по тарифах (з параметрів — ручні значення)
+  const tiers = document.getElementById('sum-tiers');
+  if(tiers) {
+    const p1=g('p1'),p2=g('p2'),p3=g('p3');
+    const n1v=g('n1'),n2v=g('n2'),n3v=g('n3');
+    const r1=n1v*p1,r2=n2v*p2,r3=n3v*p3;
+    const total=r1+r2+r3||1;
+    tiers.innerHTML=[
+      {name:'Глядач',n:n1v,p:p1,r:r1},
+      {name:'Пасажир',n:n2v,p:p2,r:r2},
+      {name:'Вцілілий',n:n3v,p:p3,r:r3},
+    ].map(t=>`
+      <div style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+          <span style="font-size:12px;color:var(--text)">${t.name} <span style="color:var(--muted);font-size:10px">(${fmtN(t.n)} × ${fmt$(t.p)})</span></span>
+          <span style="font-family:'IBM Plex Mono';font-size:14px;color:var(--gold2)">${fmt$(t.r)}</span>
+        </div>
+        <div class="pb-wrap"><div class="pb" style="width:${(t.r/total*100).toFixed(0)}%"></div></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px">${(t.r/total*100).toFixed(0)}% від обороту</div>
+      </div>
+    `).join('');
+  }
+
+  // План/Факт
+  const pf = document.getElementById('sum-planfact');
+  if(pf) {
+    pf.innerHTML=`<thead><tr><th>Канал</th><th>План продажів</th><th>Факт продажів</th><th>Виконання</th><th>План оборот</th><th>Факт оборот</th></tr></thead><tbody>`+
+      Object.entries(CH).map(([k,c])=>{
+        const avgCheck = c.sales>0 ? c.revenue/c.sales : 0;
+        const factRev = c.fact * avgCheck;
+        const exec = c.sales>0 ? +(c.fact/c.sales*100).toFixed(0) : 0;
+        return `<tr>
+          <td>${c.icon} ${c.name}</td>
+          <td class="num">${fmtN(c.sales)}</td>
+          <td class="num ${c.fact>=c.sales&&c.sales>0?'green':c.fact>0?'red':''}">${fmtN(c.fact)}</td>
+          <td>${c.sales>0?`<span class="badge ${exec>=100?'bg':exec>=70?'bo':'br'}">${exec}%</span>`:'-'}</td>
+          <td class="num">${fmt$(c.revenue)}</td>
+          <td class="num">${fmt$(factRev)}</td>
+        </tr>`;
+      }).join('') +
+      `<tr class="sum"><td>РАЗОМ</td><td class="num">${fmtN(totalSales)}</td><td class="num">${fmtN(totalFact)}</td><td>${totalSales>0?`<span class="badge ${totalFact>=totalSales?'bg':'br'}">${+(totalFact/totalSales*100).toFixed(0)}%</span>`:'-'}</td><td class="num">${fmt$(totalRev)}</td><td></td></tr>
+      </tbody>`;
+  }
+}
+
+// ══════════════════ KPI BOXES ══════════════════
+function renderKPI(containerId, items) {
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = items.map(i=>`
+    <div class="rbox ${i.green?'green':''}">
+      <div class="rl">${i.l}</div>
+      <div class="rv">${i.v}</div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════ TABS ══════════════════
+function showTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+// ══════════════════ RECALC ALL ══════════════════
+function recalcAll() {
+  calcMini();      // спочатку МК — бо бюджет МК підтягується в settings
+  calcSettings();
+  calcInsta();
+  calcTelegram();
+  calcLive();
+  calcWebinar();
+  calcBase();
+  calcPartners();
+  calcLTV();
+  updateSummary();
+}
+
+// ── INIT ──
+window._mk_budget = 0;
+window._mk_profit = 0;
+recalcAll();
+</script>
+</body>
+</html>
